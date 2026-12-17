@@ -1,0 +1,33 @@
+# ALL SONGS — site web
+
+## Fichiers
+- `index.html` : structure du site.
+- `style.css` : apparence et adaptation mobile.
+- `script.js` : connexion au backend Google Apps Script.
+
+## Administrateur
+Adresse configurée dans l'interface : `kanvapro120@gmail.com`.
+Le mot de passe n'est volontairement pas écrit dans les fichiers. Utilisez le mot de passe configuré dans les propriétés du projet Apps Script.
+
+## Publication GitHub Pages
+1. Créez un dépôt GitHub, par exemple `all-songs`.
+2. Téléversez les trois fichiers `index.html`, `style.css` et `script.js` à la racine du dépôt.
+3. Dans Settings > Pages, choisissez la branche `main` et le dossier `/ (root)`.
+4. Ouvrez l'adresse GitHub Pages fournie par GitHub.
+
+## Backend
+Le fichier `script.js` pointe vers l'URL Apps Script communiquée pendant la configuration.
+Le backend doit être déployé comme application Web avec :
+- Exécuter en tant que : Moi.
+- Qui a accès : Tout le monde.
+
+## Important : test CORS
+GitHub Pages et Apps Script sont sur deux domaines différents. Selon le navigateur et les réponses de Google, les appels `fetch` peuvent être bloqués par CORS. Si le site affiche un message de blocage CORS, le backend n'est pas forcément en panne : il faudra héberger l'interface dans Google Apps Script (HtmlService) ou ajouter une passerelle adaptée. Ne remplacez pas le code serveur au hasard.
+
+## Limites
+- Taille maximale audio côté interface : 8 Mo.
+- Taille maximale pochette côté interface : 2 Mo.
+- Une chanson ajoutée est désactivée au départ : l'administrateur doit la publier.
+- La corbeille est logique dans Google Sheets. La suppression définitive envoie les fichiers Drive à la corbeille.
+- Les fichiers audio et pochettes publiés sont accessibles aux personnes ayant le lien, selon le fonctionnement du backend.
+- Pour protéger l'accès, utilisez un mot de passe administrateur fort et ne le partagez jamais.

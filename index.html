@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10131d">
+  <meta name="description" content="ALL SONGS — écoutez et téléchargez vos chansons préférées.">
+  <title>ALL SONGS — Votre bibliothèque musicale</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" id="brandHome"><span class="brand-mark">♫</span><span>ALL <b>SONGS</b></span></a>
+    <nav class="main-nav">
+      <button class="nav-link active" id="homeLink">Accueil</button>
+      <button class="nav-link" id="libraryLink">Bibliothèque</button>
+      <button class="nav-link" id="categoriesLink">Catégories</button>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-button" id="themeButton" aria-label="Changer le thème" title="Changer le thème">☼</button>
+      <button class="button button-outline" id="adminEntry">Administration</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">LA MUSIQUE À PORTÉE DE MAIN</span>
+        <h1>Découvrez votre<br><span>prochaine chanson</span></h1>
+        <p>Écoutez, explorez et téléchargez vos chansons préférées en quelques clics.</p>
+        <button class="button button-primary" id="exploreButton">Explorer la bibliothèque <span>→</span></button>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="vinyl"><div class="vinyl-center">♫</div></div>
+        <span class="music-note note-one">♪</span><span class="music-note note-two">♫</span>
+      </div>
+    </section>
+
+    <section class="content-section" id="librarySection">
+      <div class="section-heading">
+        <div><span class="eyebrow">VOTRE SÉLECTION</span><h2>Bibliothèque musicale</h2><p id="songCount">Chargement des chansons…</p></div>
+        <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Rechercher un titre ou un artiste…" autocomplete="off"></label>
+      </div>
+      <div id="categoryFilters" class="filter-row"></div>
+      <div id="songGrid" class="song-grid">
+        <div class="loading-state">Chargement de la bibliothèque…</div>
+      </div>
+      <div id="emptyState" class="empty-state hidden"><div class="empty-icon">♫</div><h3>Aucune chanson trouvée</h3><p>Essayez un autre mot-clé ou une autre catégorie.</p></div>
+      <div class="notice" id="publicNotice" role="status"></div>
+    </section>
+
+    <section class="admin-section hidden" id="adminView">
+      <div class="admin-heading">
+        <div><span class="eyebrow">ESPACE PRIVÉ</span><h2>Tableau de bord</h2><p>Connecté en tant que <strong>kanvapro120@gmail.com</strong></p></div>
+        <button class="button button-outline" id="logoutButton">Déconnexion</button>
+      </div>
+      <div class="stats-grid">
+        <article class="stat-card"><span>Total des chansons</span><strong id="statTotal">0</strong></article>
+        <article class="stat-card"><span>Publiées</span><strong id="statActive">0</strong></article>
+        <article class="stat-card"><span>Désactivées</span><strong id="statDisabled">0</strong></article>
+        <article class="stat-card"><span>Téléchargements</span><strong id="statDownloads">0</strong></article>
+      </div>
+      <div class="admin-toolbar">
+        <div class="admin-tabs" id="adminTabs">
+          <button class="tab active" data-status="all">Toutes</button>
+          <button class="tab" data-status="active">Publiées</button>
+          <button class="tab" data-status="disabled">Désactivées</button>
+          <button class="tab" data-status="deleted">Corbeille</button>
+        </div>
+        <button class="button button-primary" id="addSongButton">＋ Ajouter une chanson</button>
+      </div>
+      <label class="search-box admin-search"><span>⌕</span><input id="adminSearch" type="search" placeholder="Rechercher dans les chansons…"></label>
+      <div id="adminSongList" class="admin-song-list"></div>
+      <div class="notice" id="adminNotice" role="status"></div>
+    </section>
+  </main>
+
+  <footer class="footer"><a class="brand" href="#"><span class="brand-mark">♫</span><span>ALL <b>SONGS</b></span></a><p>La musique rassemble.</p><small>© <span id="yearNow"></span> ALL SONGS</small></footer>
+
+  <div class="modal-backdrop hidden" id="loginModal">
+    <section class="modal-card login-card" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+      <button class="modal-close" data-close="loginModal" aria-label="Fermer">×</button>
+      <span class="modal-symbol">♫</span><span class="eyebrow">ACCÈS RÉSERVÉ</span>
+      <h2 id="loginTitle">Connexion administrateur</h2>
+      <p>Connectez-vous avec votre compte administrateur.</p>
+      <form id="loginForm">
+        <label>Adresse e-mail<input id="adminEmail" type="email" value="kanvapro120@gmail.com" autocomplete="username" required></label>
+        <label>Mot de passe<input id="adminPassword" type="password" placeholder="Votre mot de passe administrateur" autocomplete="current-password" required></label>
+        <button class="button button-primary button-wide" id="loginButton" type="submit">Se connecter</button>
+        <p class="form-error" id="loginError" aria-live="polite"></p>
+      </form>
+      <small class="muted">L’accès est vérifié par le serveur Google Apps Script.</small>
+    </section>
+  </div>
+
+  <div class="modal-backdrop hidden" id="songModal">
+    <section class="modal-card song-form-card" role="dialog" aria-modal="true" aria-labelledby="songModalTitle">
+      <button class="modal-close" data-close="songModal" aria-label="Fermer">×</button>
+      <span class="eyebrow">GESTION DU CATALOGUE</span>
+      <h2 id="songModalTitle">Ajouter une chanson</h2>
+      <form id="songForm">
+        <input id="songId" type="hidden">
+        <div class="form-grid">
+          <label>Titre de la chanson *<input id="songTitle" maxlength="150" required placeholder="Ex. Mon beau pays"></label>
+          <label>Artiste *<input id="songArtist" maxlength="120" required placeholder="Nom de l’artiste"></label>
+          <label>Catégorie
+            <select id="songCategory"><option>Gospel</option><option>Afrobeat</option><option>Traditionnelle</option><option>Variété</option><option>Rap</option><option>Rumba</option><option>Autres</option></select>
+          </label>
+          <label>Année<input id="songYear" type="number" min="1900" max="2100" placeholder="2026"></label>
+        </div>
+        <label>Description<textarea id="songDescription" rows="3" maxlength="500" placeholder="Quelques mots sur cette chanson…"></textarea></label>
+        <label>Fichier audio * <span class="muted">(MP3, WAV, OGG… 8 Mo maximum)</span><input id="songAudio" type="file" accept="audio/mpeg,audio/mp4,audio/aac,audio/ogg,audio/wav,audio/webm,audio/flac"></label>
+        <label>Pochette <span class="muted">(JPG, PNG ou WEBP — 2 Mo maximum)</span><input id="songCover" type="file" accept="image/jpeg,image/png,image/webp"></label>
+        <p class="form-hint" id="songFormHint">Le fichier audio est obligatoire pour une nouvelle chanson. En modification, laissez-le vide pour conserver l’ancien fichier.</p>
+        <p class="form-error" id="songError" aria-live="polite"></p>
+        <div class="modal-actions"><button type="button" class="button button-outline" data-close="songModal">Annuler</button><button type="submit" class="button button-primary" id="saveSongButton">Enregistrer</button></div>
+      </form>
+    </section>
+  </div>
+
+  <div class="player-bar hidden" id="playerBar">
+    <div class="player-info"><div class="player-cover" id="playerCover">♫</div><div><strong id="playerTitle">Titre</strong><span id="playerArtist">Artiste</span></div></div>
+    <audio id="audioPlayer" controls preload="none"></audio>
+    <button class="icon-button" id="closePlayer" aria-label="Fermer le lecteur">×</button>
+  </div>
+</body>
+</html>
